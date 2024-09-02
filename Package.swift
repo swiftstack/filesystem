@@ -13,10 +13,15 @@ let package = Package(
             targets: ["FileSystem"]),
     ],
     dependencies: [
-        .package(name: "Platform"),
-        .package(name: "Stream"),
-        .package(name: "Log"),
-        .package(name: "Test"),
+        .package(
+            name: "Platform"),
+        .package(
+            name: "Stream"),
+        .package(
+            url: "https://github.com/apple/swift-log.git",
+            from: "1.0.0"),
+        .package(
+            name: "Test"),
     ],
     targets: [
         .target(
@@ -24,7 +29,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Platform", package: "platform"),
                 .product(name: "Stream", package: "stream"),
-                .product(name: "Log", package: "log"),
+                .product(name: "Logging", package: "swift-log"),
             ],
             swiftSettings: swift6),
     ]
