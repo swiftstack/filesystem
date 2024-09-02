@@ -21,7 +21,8 @@ let package = Package(
             url: "https://github.com/apple/swift-log.git",
             from: "1.0.0"),
         .package(
-            name: "Test"),
+            url: "https://github.com/apple/swift-testing.git",
+            from: "0.12.0"),
     ],
     targets: [
         .target(
@@ -30,6 +31,13 @@ let package = Package(
                 .product(name: "Platform", package: "platform"),
                 .product(name: "Stream", package: "stream"),
                 .product(name: "Logging", package: "swift-log"),
+            ],
+            swiftSettings: swift6),
+        .testTarget(
+            name: "Tests",
+            dependencies: [
+                .target(name: "FileSystem"),
+                .product(name: "Testing", package: "swift-testing"),
             ],
             swiftSettings: swift6),
     ]
@@ -43,31 +51,6 @@ let swift6: [SwiftSetting] = [
     .enableUpcomingFeature("ImplicitOpenExistentials"),
     .enableUpcomingFeature("BareSlashRegexLiterals"),
 ]
-
-// MARK: - tests
-
-testTarget("FileSystem") { test in
-    test("Directory")
-    test("File")
-    test("FileLogger")
-    test("Path")
-}
-
-func testTarget(_ target: String, task: ((String) -> Void) -> Void) {
-    task { test in addTest(target: target, name: test) }
-}
-
-func addTest(target: String, name: String) {
-    package.targets.append(
-        .executableTarget(
-            name: "Tests/\(target)/\(name)",
-            dependencies: [
-                .target(name: "FileSystem"),
-                .product(name: "Test", package: "test"),
-            ],
-            path: "Tests/\(target)/\(name)",
-            swiftSettings: swift6))
-}
 
 // MARK: - custom package source
 
