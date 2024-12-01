@@ -5,7 +5,7 @@ public struct Permissions: RawRepresentable {
     public typealias RawType = UInt32
     #endif
 
-    public struct PermissionSet: OptionSet {
+    public struct PermissionSet: OptionSet, Sendable {
         public let rawValue: RawType
 
         public init(rawValue: RawType) {

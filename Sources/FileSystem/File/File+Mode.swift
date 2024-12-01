@@ -1,7 +1,7 @@
 import Platform
 
 extension File {
-    public struct Flags: OptionSet {
+    public struct Flags: OptionSet, Sendable {
         public let rawValue: Int
 
         public init(rawValue: Int) {

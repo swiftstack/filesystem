@@ -1,5 +1,5 @@
 extension Path {
-    public struct Component {
+    public struct Component: Sendable {
         let value: String
 
         public var isEmpty: Bool {

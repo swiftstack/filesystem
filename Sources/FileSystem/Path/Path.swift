@@ -1,6 +1,6 @@
 import Platform
 
-public struct Path {
+public struct Path: Sendable {
     public var components: [Component]
 
     public enum `Type` {
