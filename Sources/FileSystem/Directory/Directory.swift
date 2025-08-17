@@ -71,9 +71,14 @@ public final class Directory {
 extension Directory {
     public static var current: Directory? {
         get {
-            var directory = [Int8](repeating: 0, count: Int(PATH_MAX))
-            guard getcwd(&directory, directory.count) != nil else { return nil }
-            return try? Directory(at: String(cString: directory))
+            let capacity = Int(PATH_MAX)
+            let path = String(unsafeUninitializedCapacity: capacity) { buffer in
+                guard getcwd(buffer.baseAddress, capacity) != nil else {
+                    return 0
+                }
+                return buffer.firstIndex(of: 0) ?? 0
+            }
+            return try? Directory(at: path)
         }
         set {
             if let newValue = newValue {
