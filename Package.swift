@@ -28,6 +28,9 @@ let package = Package(
                 .product(name: "Platform", package: "platform"),
                 .product(name: "Stream", package: "stream"),
                 .product(name: "Logging", package: "swift-log"),
+            ],
+            swiftSettings: [
+                .treatWarning("EmbeddedRestrictions", as: .error)
             ]),
         .testTarget(
             name: "Tests",

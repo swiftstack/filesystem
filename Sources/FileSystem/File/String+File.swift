@@ -11,8 +11,8 @@ extension String {
    }
 
     @inlinable
-    public init<T: Unicode.Encoding>(
-        readingFrom reader: StreamReader,
+    public init<R: StreamReader, T: Unicode.Encoding>(
+        readingFrom reader: R,
         as encoding: T.Type
     ) async throws {
         self = try await reader.readUntilEnd { bytes in
