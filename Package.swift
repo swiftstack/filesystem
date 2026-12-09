@@ -4,8 +4,8 @@ import PackageDescription
 let package = Package(
     name: "FileSystem",
     platforms: [
-        .iOS(.v26),
-        .macOS(.v26),
+        .iOS(.v27),
+        .macOS(.v27),
     ],
     products: [
         .library(
