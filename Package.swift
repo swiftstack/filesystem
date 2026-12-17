@@ -29,6 +29,7 @@ let package = Package(
                 .product(name: "Stream", package: "stream"),
             ],
             swiftSettings: [
+                .enableExperimentalFeature("Lifetimes"),
                 .treatWarning("EmbeddedRestrictions", as: .error)
             ]),
         .testTarget(
