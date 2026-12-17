@@ -17,9 +17,6 @@ let package = Package(
             name: "Platform"),
         .package(
             name: "Stream"),
-        .package(
-            url: "https://github.com/apple/swift-log.git",
-            from: "1.0.0"),
     ],
     targets: [
         .target(
@@ -27,7 +24,6 @@ let package = Package(
             dependencies: [
                 .product(name: "Platform", package: "platform"),
                 .product(name: "Stream", package: "stream"),
-                .product(name: "Logging", package: "swift-log"),
             ],
             swiftSettings: [
                 .treatWarning("EmbeddedRestrictions", as: .error)
