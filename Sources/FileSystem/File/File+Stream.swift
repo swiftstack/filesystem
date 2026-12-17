@@ -20,26 +20,20 @@ extension File {
 
 extension File: Stream {
     public func read(
-        to buffer: UnsafeMutableRawPointer,
-        byteCount: Int
+        to buffer: inout MutableSpan<UInt8>
     ) async throws -> Int {
         guard let descriptor = descriptor else {
             throw Error.closed
         }
-        return try system {
-            return Platform.read(descriptor.rawValue, buffer, byteCount)
-        }
+        return try Platform.read(descriptor, to: &buffer)
     }
 
     public func write(
-        from buffer: UnsafeRawPointer,
-        byteCount: Int
+        _ buffer: Span<UInt8>
     ) async throws -> Int {
         guard let descriptor = descriptor else {
             throw Error.closed
         }
-        return try system {
-            return Platform.write(descriptor.rawValue, buffer, byteCount)
-        }
+        return try Platform.write(descriptor, buffer)
     }
 }

@@ -46,9 +46,10 @@ public class File {
             throw Error.alreadyOpened
         }
         let flags = OpenFlags(flags).rawValue
-        self.descriptor = Descriptor(rawValue: try system {
-            return Platform.open(path.string, flags, permissions.rawMask)
-        })
+        self.descriptor = try Platform.open(
+            path.string,
+            flags: flags,
+            permissions: permissions.rawMask)
     }
 
     public func close() throws {
