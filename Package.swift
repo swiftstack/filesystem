@@ -16,6 +16,8 @@ let package = Package(
         .package(
             name: "Platform"),
         .package(
+            name: "UniqueString"),
+        .package(
             name: "Stream"),
     ],
     targets: [
@@ -23,6 +25,7 @@ let package = Package(
             name: "FileSystem",
             dependencies: [
                 .product(name: "Platform", package: "platform"),
+                .product(name: "UniqueString", package: "uniquestring"),
                 .product(name: "Stream", package: "stream"),
             ],
             swiftSettings: [
@@ -32,6 +35,7 @@ let package = Package(
             name: "Tests",
             dependencies: [
                 .target(name: "FileSystem"),
+                .product(name: "UniqueString", package: "uniquestring"),
             ]),
     ]
 )

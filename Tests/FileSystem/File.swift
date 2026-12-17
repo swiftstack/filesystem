@@ -1,6 +1,7 @@
 import Testing
 import Stream
 import Platform
+import UniqueString
 
 @testable import FileSystem
 
@@ -105,8 +106,9 @@ func fileReadWrite() async throws {
 
         await #expect(throws: Never.self) {
             let file = try File(name: "test.read-write", at: temp)
-            let string = try await String(reading: file, as: UTF8.self)
-            #expect(string == "test string")
+            let string = try await UniqueString(reading: file)
+            let equal = string == "test string"
+            #expect(equal)
             try file.remove()
         }
     }
@@ -151,8 +153,9 @@ func fileLifetime() async throws {
 
     await #expect(throws: Never.self) {
         let reader = try #require(streamReader)
-        let string = try await String(readingFrom: reader, as: UTF8.self)
-        #expect(string == "test string")
+        let string = try await UniqueString(reading: reader)
+        let equal = string == "test string"
+        #expect(equal)
     }
 }
 
