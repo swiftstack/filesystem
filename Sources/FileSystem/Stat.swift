@@ -4,7 +4,7 @@ struct Stat {
     let st: stat
 
     var isDirectory: Bool {
-        return st.st_mode & S_IFDIR != 0
+        return st.st_mode & mode_t(S_IFDIR) != 0
     }
 
     init(for path: Path) throws {

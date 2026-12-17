@@ -46,8 +46,6 @@ public class DirectoryContentsIterator: IteratorProtocol {
                     ? try .directory(.init(name: .init(entry.name), at: path))
                     : try .file(.init(name: .init(entry.name), at: path))
             } catch {
-                // shouldn't happen
-                print(error)
                 fatalError()
             }
         }
