@@ -2,11 +2,24 @@ import Stream
 import Platform
 
 extension File: Seekable {
-    public func seek(to offset: Int, from origin: SeekOrigin) throws {
+    public var position: Int {
+        get throws {
+            guard let descriptor = descriptor else {
+                throw Error.closed
+            }
+            return Int(try system {
+                lseek(descriptor.rawValue, 0, SEEK_CUR)
+            })
+        }
+    }
+
+    public func seek(to offset: Int, from origin: SeekOrigin) async throws {
         guard let descriptor = descriptor else {
             throw Error.closed
         }
-        try system { lseek(descriptor.rawValue, offset, origin.rawValue) }
+        try system {
+            lseek(descriptor.rawValue, offset, origin.rawValue)
+        }
     }
 }
 
